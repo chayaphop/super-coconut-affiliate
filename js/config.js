@@ -4,7 +4,7 @@
 const APP_CONFIG = {
     // 1. นำ URL จากหน้า Data API และ Publishable key จากหน้า API Keys ของ Supabase มาใส่
     SUPABASE_URL: 'https://vjkrsulvkgaomfzbnvdf.supabase.co',
-    SUPABASE_ANON_KEY: 'sb_publishable_ztpaIoKYwmb4_9w4I6BgXQ_kcSI6Okd',
+    SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZqa3JzdWx2a2dhb21memJudmRmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NzE0OTgsImV4cCI6MjExMTM0NzQ5OH0.aDicvejXgUmedPMbE8REhXe2KvCCvZTNpt6IEeu8UCg',
 
     // 2. ตั้งค่าแบรนด์
     BRAND_NAME: 'Super Coconut',
