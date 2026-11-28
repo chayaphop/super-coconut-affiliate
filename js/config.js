@@ -3,7 +3,7 @@
 // =========================================================================
 const APP_CONFIG = {
     // 1. นำ URL จากหน้า Data API และ Publishable key จากหน้า API Keys ของ Supabase มาใส่
-    SUPABASE_URL: 'https://vjkrsulvkgaomfzbnvdf.supabase.co/rest/v1/',
+    SUPABASE_URL: 'https://vjkrsulvkgaomfzbnvdf.supabase.co',
     SUPABASE_ANON_KEY: 'sb_publishable_ztpaIoKYwmb4_9w4I6BgXQ_kcSI6Okd',
 
     // 2. ตั้งค่าแบรนด์
