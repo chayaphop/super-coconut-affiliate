@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครเป็น Affiliate - Super Coconut</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- โหลด qrcode.js ผ่าน CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand-logo">
+            <span class="coco-badge">CO<br>CO</span>
+            <span>Super Coconut Affiliate</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">หน้าฟอร์มลูกค้า</a>
+            <a href="login.html" class="btn btn-outline btn-sm">เข้าสู่ระบบ</a>
+        </div>
+    </nav>
+
+    <div class="container-sm">
+        <!-- ส่วนที่ 1: ฟอร์มลงทะเบียน -->
+        <div id="register-card" class="card">
+            <div class="page-header">
+                <h1>ลงทะเบียนพาร์ทเนอร์ Affiliate</h1>
+                <p>สร้างลิงก์แนะนำส่วนตัวและรับค่าคอมมิชชันจากทุกการแนะนำสำเร็จ</p>
+            </div>
+
+            <div id="reg-alert" class="alert"></div>
+
+            <form id="register-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>ชื่อ <span class="req">*</span></label>
+                        <input type="text" id="reg_first_name" placeholder="เช่น ชยภพ" required>
+                    </div>
+                    <div class="form-group">
+                        <label>นามสกุล <span class="req">*</span></label>
+                        <input type="text" id="reg_last_name" placeholder="เช่น มหารพงศ์" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ชื่อเล่น</label>
+                        <input type="text" id="reg_nickname" placeholder="เช่น เพลล์">
+                    </div>
+                    <div class="form-group">
+                        <label>เบอร์โทรศัพท์ <span class="req">*</span></label>
+                        <input type="tel" id="reg_phone" placeholder="08X-XXX-XXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>LINE ID</label>
+                        <input type="text" id="reg_line_id" placeholder="ไอดีไลน์สำหรับติดต่อ">
+                    </div>
+                    <div class="form-group">
+                        <label>รูปแบบพาร์ทเนอร์</label>
+                        <select id="reg_business_type">
+                            <option value="บุคคลธรรมดา">บุคคลธรรมดา</option>
+                            <option value="นิติบุคคล / บริษัท">นิติบุคคล / บริษัท</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>อีเมล (ใช้สำหรับเข้าสู่ระบบ) <span class="req">*</span></label>
+                        <input type="email" id="reg_email" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>รหัสผ่าน (อย่างน้อย 6 ตัวอักษร) <span class="req">*</span></label>
+                        <input type="password" id="reg_password" minlength="6" placeholder="กำหนดรหัสผ่านของคุณ" required>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <button type="submit" id="reg-btn" class="btn btn-primary" style="width: 100%;">
+                        สมัครสมาชิกและรับลิงก์แนะนำทันที
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- ส่วนที่ 2: แสดงผลลัพธ์ลิงก์และ QR Code ทันทีหลังสมัครสำเร็จ -->
+        <div id="success-card" class="card hidden">
+            <div class="page-header">
+                <span class="badge badge-active" style="margin-bottom: 0.5rem;">ลงทะเบียนสำเร็จ!</span>
+                <h1>ลิงก์แนะนำของคุณพร้อมใช้งานแล้ว</h1>
+                <p>รหัส Affiliate ของคุณคือ: <strong id="created-ref-code" style="color: #18181B; font-size: 1.1rem;">-</strong></p>
+            </div>
+
+            <div class="qr-box">
+                <div id="reg-qrcode"></div>
+                <p style="font-size: 0.85rem; color: #64748B;">สแกน QR Code หรือแชร์ลิงก์ด้านล่างให้ลูกค้ากรอกข้อมูล</p>
+                
+                <div class="ref-link-group">
+                    <input type="text" id="created-ref-link" readonly>
+                    <button type="button" id="copy-link-btn" class="btn btn-dark btn-sm">คัดลอกลิงก์</button>
+                </div>
+
+                <div style="display: flex; gap: 0.75rem; margin-top: 0.5rem; flex-wrap: wrap; justify-content: center;">
+                    <button type="button" id="download-qr-btn" class="btn btn-outline">ดาวน์โหลด QR Code (PNG)</button>
+                    <a href="dashboard.html" class="btn btn-primary">ไปที่หน้า Dashboard ของฉัน →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
