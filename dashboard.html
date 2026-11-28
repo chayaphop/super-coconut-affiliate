@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affiliate Dashboard - Super Coconut</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="dashboard.html" class="brand-logo">
+            <span class="coco-badge">CO<br>CO</span>
+            <span>Affiliate Dashboard</span>
+        </a>
+        <div class="nav-links">
+            <span id="user-greeting" style="font-size: 0.9rem; color: #64748B;">กำลังโหลด...</span>
+            <a href="admin.html" id="admin-nav-link" class="btn btn-primary btn-sm hidden">หน้า Admin</a>
+            <button id="logout-btn" class="btn btn-outline btn-sm">ออกจากระบบ</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="status-banner" class="alert alert-error"></div>
+
+        <!-- การ์ดสรุปตัวเลข 4 ช่อง -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">คลิกลิงก์ทั้งหมด</div>
+                <div class="stat-value" id="stat-clicks">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Lead ทั้งหมด</div>
+                <div class="stat-value" id="stat-leads">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Lead เดือนนี้</div>
+                <div class="stat-value" id="stat-month-leads">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">อัตราการแปลง (Conversion)</div>
+                <div class="stat-value" id="stat-conversion">0%</div>
+            </div>
+        </div>
+
+        <!-- กราฟสถิติ + กล่องลิงก์และ QR Code -->
+        <div class="dash-grid">
+            <div class="card" style="margin-bottom: 0;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="font-size: 1.1rem;">สถิติ Lead ย้อนหลัง</h3>
+                    <select id="chart-mode" style="width: auto; padding: 0.35rem 0.75rem; font-size: 0.85rem;">
+                        <option value="daily">รายวัน (7 วันล่าสุด)</option>
+                        <option value="monthly">รายเดือน (6 เดือนล่าสุด)</option>
+                    </select>
+                </div>
+                <div style="height: 260px;">
+                    <canvas id="leadsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card qr-box" style="margin-bottom: 0; justify-content: center;">
+                <div>
+                    <span style="font-size: 0.85rem; color: #64748B;">รหัส Affiliate ของคุณ</span>
+                    <h2 id="dash-ref-code" style="font-size: 1.5rem; color: #18181B;">-</h2>
+                </div>
+                <div id="dash-qrcode"></div>
+                <div class="ref-link-group">
+                    <input type="text" id="dash-ref-link" readonly>
+                    <button type="button" id="dash-copy-btn" class="btn btn-dark btn-sm">คัดลอก</button>
+                </div>
+                <button type="button" id="dash-download-qr" class="btn btn-outline btn-sm" style="width: 100%;">
+                    ดาวน์โหลด QR Code (PNG)
+                </button>
+            </div>
+        </div>
+
+        <!-- ตารางรายชื่อ Lead -->
+        <div class="card">
+            <div class="table-controls">
+                <h3 style="font-size: 1.1rem;">รายชื่อลูกค้าที่แนะนำ (Leads)</h3>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <input type="text" id="search-lead" placeholder="ค้นหาชื่อร้าน / ชื่อลูกค้า..." style="width: 220px;">
+                    <select id="filter-status" style="width: 160px;">
+                        <option value="all">ทุกสถานะ</option>
+                        <option value="new">ใหม่</option>
+                        <option value="contacted">ติดต่อแล้ว</option>
+                        <option value="closed">ปิดการขาย</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>วันที่ส่งข้อมูล</th>
+                            <th>ชื่อร้านค้า</th>
+                            <th>ชื่อลูกค้า</th>
+                            <th>ประเภทร้าน / จังหวัด</th>
+                            <th>สถานะ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leads-table-body">
+                        <tr><td colspan="5" style="text-align: center;">กำลังโหลดข้อมูล...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ส่วนแก้ไขข้อมูลบัญชีธนาคารรับคอมมิชชัน -->
+        <div class="card">
+            <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">ข้อมูลบัญชีธนาคารสำหรับรับค่าคอมมิชชัน (<span id="comm-rate-label">5</span>%)</h3>
+            <div id="bank-alert" class="alert"></div>
+            <form id="bank-form" class="form-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="form-group">
+                    <label>ธนาคาร</label>
+                    <input type="text" id="bank_name" placeholder="เช่น กสิกรไทย, ไทยพาณิชย์">
+                </div>
+                <div class="form-group">
+                    <label>เลขที่บัญชี</label>
+                    <input type="text" id="bank_account_no" placeholder="XXX-X-XXXXX-X">
+                </div>
+                <div class="form-group">
+                    <label>ชื่อบัญชี</label>
+                    <input type="text" id="bank_account_name" placeholder="ชื่อ-นามสกุล เจ้าของบัญชี">
+                </div>
+                <div class="form-group" style="grid-column: span 3; text-align: right;">
+                    <button type="submit" class="btn btn-dark btn-sm">บันทึกข้อมูลธนาคาร</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
