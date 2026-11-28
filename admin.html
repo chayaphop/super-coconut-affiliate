@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superadmin Portal - Super Coconut Affiliate</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="admin.html" class="brand-logo">
+            <span class="coco-badge">CO<br>CO</span>
+            <span>Superadmin Portal</span>
+        </a>
+        <div class="nav-links">
+            <a href="dashboard.html">หน้า Affiliate ของฉัน</a>
+            <button id="admin-logout-btn" class="btn btn-outline btn-sm">ออกจากระบบ</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- การ์ดภาพรวมทั้งระบบ -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Affiliate ทั้งหมด</div>
+                <div class="stat-value" id="adm-total-aff">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">คลิกสะสมทั้งระบบ</div>
+                <div class="stat-value" id="adm-total-clicks">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Lead ทั้งหมด</div>
+                <div class="stat-value" id="adm-total-leads">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">ปิดการขายแล้ว (Closed)</div>
+                <div class="stat-value" id="adm-closed-leads">0</div>
+            </div>
+        </div>
+
+        <!-- ตารางจัดการ Affiliate ทุกคน -->
+        <div class="card">
+            <div class="table-controls">
+                <h3 style="font-size: 1.15rem;">รายชื่อพาร์ทเนอร์ Affiliate ทั้งหมด</h3>
+                <button id="export-aff-csv" class="btn btn-primary btn-sm">Export Affiliate CSV</button>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>รหัส (Ref)</th>
+                            <th>ชื่อ-นามสกุล (ชื่อเล่น)</th>
+                            <th>เบอร์โทร / LINE</th>
+                            <th>คลิก</th>
+                            <th>Lead</th>
+                            <th>อัตราแปลง</th>
+                            <th>ข้อมูลธนาคาร</th>
