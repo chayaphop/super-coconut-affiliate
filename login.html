@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ Affiliate - Super Coconut</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand-logo">
+            <span class="coco-badge">CO<br>CO</span>
+            <span>Super Coconut Affiliate</span>
+        </a>
+        <div class="nav-links">
+            <a href="register.html">สมัครสมาชิกใหม่</a>
+        </div>
+    </nav>
+
+    <div class="container-sm" style="max-width: 460px;">
+        <div class="card">
+            <div class="page-header">
+                <h1>เข้าสู่ระบบพาร์ทเนอร์</h1>
+                <p>ดูยอดคลิก รายชื่อ Lead และค่าคอมมิชชันของคุณ</p>
+            </div>
+
+            <div id="login-alert" class="alert"></div>
+
+            <form id="login-form">
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label>อีเมล <span class="req">*</span></label>
+                    <input type="email" id="login_email" placeholder="กรอกอีเมลของคุณ" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label>รหัสผ่าน <span class="req">*</span></label>
+                    <input type="password" id="login_password" placeholder="กรอกรหัสผ่าน" required>
+                </div>
+                <button type="submit" id="login-btn" class="btn btn-primary" style="width: 100%;">
+                    เข้าสู่ระบบ
+                </button>
+            </form>
+
+            <p style="text-align: center; margin-top: 1.25rem; font-size: 0.9rem; color: #64748B;">
+                ยังไม่มีบัญชี Affiliate? <a href="register.html" style="color: #18181B; font-weight: 600;">สมัครที่นี่</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
